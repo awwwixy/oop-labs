@@ -49,7 +49,7 @@ export class EllipseShape extends Shape {
     const ry = Math.abs(this.y2 - this.y1) / 2;
     ctx.beginPath();
     ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
-    ctx.fillStyle = "orange";
+    ctx.fillStyle = "#ffb366";
     ctx.fill();
     ctx.strokeStyle = "black";
     ctx.stroke();

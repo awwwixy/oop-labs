@@ -1,5 +1,5 @@
 body {
-    background: rgb(144, 213, 245);
+    background: #fbe4ec;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -36,7 +36,7 @@ body {
 }
 
 .menu-item:hover {
-    background: #cce8ff;
+    background: #f8d7e3;
 }
 
 .menu-dropdown {
@@ -67,7 +67,7 @@ body {
 }
 
 .dropdown-item:hover {
-    background: #cce8ff;
+    background: #f8d7e3;
 }
 
 #canvas {
