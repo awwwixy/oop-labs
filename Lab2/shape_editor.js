@@ -18,6 +18,7 @@ export class ShapeObjectsEditor {
     canvas.addEventListener("mousedown", (e) => this.#onMouseDown(e));
     canvas.addEventListener("mouseup", (e) => this.#onMouseUp(e));
     canvas.addEventListener("mousemove", (e) => this.#onMouseMove(e));
+    canvas.addEventListener("mouseleave", () => this.#onMouseLeave());
   }
 
   startPointEditor() {
@@ -60,6 +61,12 @@ export class ShapeObjectsEditor {
     const shape = this.#makeShape(e.offsetX, e.offsetY);
     this.#addShape(shape);
     this.paint();
+  }
+
+  #onMouseLeave() {
+    if (!this.#isDrawing) return;
+    this.#isDrawing = false;
+    this.paint(); 
   }
 
   #makeShape(x2, y2) {
