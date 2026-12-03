@@ -12,7 +12,15 @@
         <div class="title-bar" id="titleBar">Lab2</div>
         <nav class="menu-bar">
             <button class="menu-item">Файл</button>
-            <button class="menu-item">Об'єкти</button>
+            <div class="menu-dropdown">
+                <button class="menu-item">Об'єкти</button>
+                <div class="dropdown">
+                    <button class="dropdown-item" data-command="IDM_POINT">Крапка</button>
+                    <button class="dropdown-item" data-command="IDM_LINE">Лінія</button>
+                    <button class="dropdown-item" data-command="IDM_RECT">Прямокутник</button>
+                    <button class="dropdown-item" data-command="IDM_ELLIPSE">Еліпс</button>
+                </div>
+            </div>
             <button class="menu-item">Довідка</button>
         </nav>
         <canvas id="canvas" width="640" height="380"></canvas>
