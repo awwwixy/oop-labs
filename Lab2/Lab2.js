@@ -9,19 +9,28 @@ const IDM_ELLIPSE = "IDM_ELLIPSE";
 
 let editor;
 
+function setTitle(shapeName) {
+  const titleBar = document.getElementById("titleBar");
+  titleBar.textContent = "Lab2 — " + shapeName;
+}
+
 function onCommand(commandId) {
   switch (commandId) {
     case IDM_POINT:
       editor.startPointEditor();
+      setTitle("Крапка");
       break;
     case IDM_LINE:
       editor.startLineEditor();
+      setTitle("Лінія");
       break;
     case IDM_RECT:
       editor.startRectEditor();
+      setTitle("Прямокутник");
       break;
     case IDM_ELLIPSE:
       editor.startEllipseEditor();
+      setTitle("Еліпс");
       break;
     default:
       break;
