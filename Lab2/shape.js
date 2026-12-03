@@ -12,3 +12,20 @@ export class Shape {
     throw new Error("draw() треба перевизначити в класі-нащадку");
   }
 }
+
+export class PointShape extends Shape {
+  draw(ctx) {
+    ctx.fillStyle = "black";
+    ctx.fillRect(this.x1 - 1, this.y1 - 1, 3, 3);
+  }
+}
+
+export class LineShape extends Shape {
+  draw(ctx) {
+    ctx.strokeStyle = "black";
+    ctx.beginPath();
+    ctx.moveTo(this.x1, this.y1);
+    ctx.lineTo(this.x2, this.y2);
+    ctx.stroke();
+  }
+}
