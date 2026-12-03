@@ -1,29 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lab2</title>
     <script type="module" src="Lab2.js"></script>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
     <div class="window">
-        <div class="title-bar" id="titleBar">Lab2</div>
-        <nav class="menu-bar">
-            <button class="menu-item">Файл</button>
-            <div class="menu-dropdown">
-                <button class="menu-item">Об'єкти</button>
-                <div class="dropdown">
-                    <button class="dropdown-item" data-command="IDM_POINT">Крапка</button>
-                    <button class="dropdown-item" data-command="IDM_LINE">Лінія</button>
-                    <button class="dropdown-item" data-command="IDM_RECT">Прямокутник</button>
-                    <button class="dropdown-item" data-command="IDM_ELLIPSE">Еліпс</button>
-                </div>
-            </div>
-            <button class="menu-item">Довідка</button>
-        </nav>
-        <canvas id="canvas" width="640" height="380"></canvas>
+      <div class="title-bar" id="titleBar">Lab2</div>
+      <nav class="menu-bar">
+        <div class="menu-dropdown">
+          <button class="menu-item">Файл</button>
+          <div class="dropdown">
+            <button class="dropdown-item" data-command="IDM_NEW">Новий</button>
+          </div>
+        </div>
+        <div class="menu-dropdown">
+          <button class="menu-item">Об'єкти</button>
+          <div class="dropdown">
+            <button class="dropdown-item" data-command="IDM_POINT">
+              Крапка
+            </button>
+            <button class="dropdown-item" data-command="IDM_LINE">Лінія</button>
+            <button class="dropdown-item" data-command="IDM_RECT">
+              Прямокутник
+            </button>
+            <button class="dropdown-item" data-command="IDM_ELLIPSE">
+              Еліпс
+            </button>
+          </div>
+        </div>
+        <div class="menu-dropdown">
+          <button class="menu-item">Довідка</button>
+          <div class="dropdown">
+            <button class="dropdown-item" data-command="IDM_ABOUT">
+              Про програму
+            </button>
+          </div>
+        </div>
+      </nav>
+      <canvas id="canvas" width="640" height="380"></canvas>
     </div>
-</body>
+  </body>
 </html>

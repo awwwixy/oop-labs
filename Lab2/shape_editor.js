@@ -78,6 +78,11 @@ export class ShapeObjectsEditor {
     this.#count++;
   }
 
+  clear() {
+    this.#count = 0;
+    this.paint();
+  }
+
   paint() {
     this.#ctx.clearRect(0, 0, this.#ctx.canvas.width, this.#ctx.canvas.height);
     for (let i = 0; i < this.#count; i++) {

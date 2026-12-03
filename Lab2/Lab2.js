@@ -6,6 +6,8 @@ const IDM_POINT = "IDM_POINT";
 const IDM_LINE = "IDM_LINE";
 const IDM_RECT = "IDM_RECT";
 const IDM_ELLIPSE = "IDM_ELLIPSE";
+const IDM_NEW = "IDM_NEW";
+const IDM_ABOUT = "IDM_ABOUT";
 
 let editor;
 
@@ -31,6 +33,12 @@ function onCommand(commandId) {
     case IDM_ELLIPSE:
       editor.startEllipseEditor();
       setTitle("Еліпс");
+      break;
+    case IDM_NEW:
+      editor.clear();
+      break;
+    case IDM_ABOUT:
+      alert("Lab2 — Редактор фігур\nСлив'юк В., ІМ-52, варіант 23");
       break;
     default:
       break;
