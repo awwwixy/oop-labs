@@ -56,3 +56,13 @@ btnSaveAs.addEventListener("click", () => {
   fileNameLabel.textContent = name;
   downloadFile(name);
 });
+
+const btnAbout = document.getElementById("btnAbout");
+
+btnAbout.addEventListener("click", () => {
+  alert(
+    "Програма показу таблиць\n" +
+    "РГР з ООП, варіант 3\n" +
+    "Виконала: Слив'юк Вікторія, ІМ-52"
+  );
+});
