@@ -17,11 +17,11 @@ export class TableViewClass {
     this.render();
   }
 
-    loadFromText(text) {
+  loadFromText(text) {
     const lines = text
       .split("\n")
-      .map(line => line.replace("\r", ""))
-      .filter(line => line.trim() !== "");
+      .map((line) => line.replace("\r", ""))
+      .filter((line) => line.trim() !== "");
 
     const headers = lines[0].split("\t");
     const rows = [];
@@ -38,6 +38,28 @@ export class TableViewClass {
       lines.push(row.join("\t"));
     }
     return lines.join("\n");
+  }
+
+  sortBy(columnIndex) {
+    if (this.sortColumn !== columnIndex) {
+      this.sortColumn = columnIndex;
+      this.sortState = 1;
+    } else {
+      this.sortState = (this.sortState + 1) % 3;
+    }
+
+    if (this.sortState === 0) {
+      this.rows = this.originalRows.slice();
+    } else {
+      this.rows.sort((a, b) =>
+        (a[columnIndex] || "").localeCompare(b[columnIndex] || "", "uk"),
+      );
+      if (this.sortState === 2) {
+        this.rows.reverse();
+      }
+    }
+
+    this.render();
   }
 
   render() {
