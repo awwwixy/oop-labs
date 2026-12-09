@@ -89,12 +89,13 @@ table {
 }
 
 th, td {
-  border: 1px solid #999;
-  padding: 3px 8px;
+  border: 1px solid #d0d7de;
+  padding: 4px 10px;
 }
 
 th {
-  background: #e6e6e6;
+  background: #e9eef5;
+  color: #24324a;
   position: sticky;
   top: 0;
   cursor: pointer;
