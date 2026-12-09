@@ -11,6 +11,21 @@ export class TableViewClass {
     this.render();
   }
 
+    loadFromText(text) {
+    const lines = text
+      .split("\n")
+      .map(line => line.replace("\r", ""))
+      .filter(line => line.trim() !== "");
+
+    const headers = lines[0].split("\t");
+    const rows = [];
+    for (let i = 1; i < lines.length; i++) {
+      rows.push(lines[i].split("\t"));
+    }
+
+    this.setData(headers, rows);
+  }
+
   render() {
     const table = document.createElement("table");
 

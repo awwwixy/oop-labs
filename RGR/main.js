@@ -3,12 +3,4 @@ import { TableViewClass } from "./TableView.js";
 const container = document.getElementById("tableContainer");
 const tableView = new TableViewClass(container);
 
-tableView.setData(
-  ["Прізвище", "Ім'я", "Група", "Оцінка"],
-  [
-    ["Семенюк", "Ліліана", "ІМ-52", "100"],
-    ["Сінельник", "Владислав", "ІП-52", "95"],
-    ["Дмитрієнко", "Ірина", "ІМ-52", "82"],
-    ["Зотова", "Анастасія", "ІМ-53", "68"]
-  ]
-);
+tableView.loadFromText("Прізвище\tІм'я\tГрупа\tОцінка\nСеменюк\tЛіліана\tІМ-52\t100\nСінельник\tВладислав\tІП-52\t95\nДмитрієнко\tІрина\tІМ-52\t82\nЗотова\tАнастасія\tІМ-53\t68");
