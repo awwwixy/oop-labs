@@ -22,10 +22,8 @@ fileInput.addEventListener("change", async () => {
 
   const text = await file.text();
   tableView.loadFromText(text);
-  fileNameLabel.textContent = file.name
-  
+  fileNameLabel.textContent = file.name;
   currentFileName = file.name;
-
   fileInput.value = "";
 });
 
