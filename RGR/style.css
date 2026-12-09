@@ -60,3 +60,8 @@ th {
   cursor: pointer;
   user-select: none;
 }
+
+td[contenteditable="true"] {
+  background: #fff8d6;
+  outline: 2px solid #4a90e2;
+}
