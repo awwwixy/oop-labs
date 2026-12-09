@@ -23,6 +23,11 @@ export class TableViewClass {
       .map((line) => line.replace("\r", ""))
       .filter((line) => line.trim() !== "");
 
+    if (lines.length === 0) {
+      alert("Файл порожній");
+      return;
+    }
+
     const headers = lines[0].split("\t");
     const rows = [];
     for (let i = 1; i < lines.length; i++) {
