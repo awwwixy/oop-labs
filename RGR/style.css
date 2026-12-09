@@ -17,15 +17,55 @@ body {
 .menu {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  padding: 0 8px;
   background: #f0f0f0;
   border-bottom: 1px solid #ccc;
 }
 
-.menu button {
-  padding: 4px 10px;
+.menu-item {
+  position: relative;
+}
+
+.menu-title {
+  display: block;
+  padding: 6px 12px;
+  cursor: default;
+}
+
+.menu-item:hover .menu-title {
+  background: #dcdcdc;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 160px;
+  background: #fff;
+  border: 1px solid #bbb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.menu-item:hover .dropdown {
+  display: block;
+}
+
+.dropdown button {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  text-align: left;
+  font: inherit;
   cursor: pointer;
+}
+
+.dropdown button:hover {
+  background: #4a90e2;
+  color: #fff;
 }
 
 .file-name {
