@@ -128,6 +128,13 @@ export class TableViewClass {
           this.editCell(row, j, td.textContent);
         });
 
+        td.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            td.blur();
+          }
+        });
+
         tr.appendChild(td);
       }
 
