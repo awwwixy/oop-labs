@@ -25,7 +25,7 @@ export class TableViewClass {
 
     if (lines.length === 0) {
       alert("Файл порожній");
-      return;
+      return false;
     }
 
     const headers = lines[0].split("\t");
