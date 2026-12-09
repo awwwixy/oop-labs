@@ -51,9 +51,16 @@ export class TableViewClass {
     if (this.sortState === 0) {
       this.rows = this.originalRows.slice();
     } else {
-      this.rows.sort((a, b) =>
-        (a[columnIndex] || "").localeCompare(b[columnIndex] || "", "uk"),
-      );
+      if (columnIndex === "num") {
+        this.rows.sort(
+          (a, b) => this.originalRows.indexOf(a) - this.originalRows.indexOf(b),
+        );
+      } else {
+        this.rows.sort((a, b) =>
+          (a[columnIndex] || "").localeCompare(b[columnIndex] || "", "uk"),
+        );
+      }
+
       if (this.sortState === 2) {
         this.rows.reverse();
       }
@@ -67,6 +74,16 @@ export class TableViewClass {
     const headRow = document.createElement("tr");
     const numTh = document.createElement("th");
     numTh.textContent = "№";
+    if (this.sortColumn === "num" && this.sortState === 1)
+      numTh.textContent = "№ ▲";
+    if (this.sortColumn === "num" && this.sortState === 2)
+      numTh.textContent = "№ ▼";
+
+    numTh.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      this.sortBy("num");
+    });
+
     headRow.appendChild(numTh);
     for (let i = 0; i < this.headers.length; i++) {
       const th = document.createElement("th");
