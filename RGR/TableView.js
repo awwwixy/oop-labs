@@ -3,11 +3,17 @@ export class TableViewClass {
     this.container = container;
     this.headers = [];
     this.rows = [];
+    this.originalRows = [];
+    this.sortColumn = -1;
+    this.sortState = 0;
   }
 
   setData(headers, rows) {
     this.headers = headers;
     this.rows = rows;
+    this.originalRows = rows.slice();
+    this.sortColumn = -1;
+    this.sortState = 0;
     this.render();
   }
 
