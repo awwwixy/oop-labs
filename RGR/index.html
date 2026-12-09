@@ -8,10 +8,14 @@
 </head>
 <body>
   <header class="menu">
-    <span class="menu-title">Файл:</span>
-    <button id="btnOpen">Відкрити…</button>
-    <button id="btnSave">Записати</button>
-    <button id="btnSaveAs">Записати як…</button>
+    <div class="menu-item">
+      <span class="menu-title">Файл</span>
+      <div class="dropdown">
+        <button id="btnOpen">Відкрити…</button>
+        <button id="btnSave">Записати</button>
+        <button id="btnSaveAs">Записати як…</button>
+      </div>
+    </div>
 
     <input type="file" id="fileInput" accept=".txt" hidden>
 
