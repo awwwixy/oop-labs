@@ -26,6 +26,14 @@ export class TableViewClass {
     this.setData(headers, rows);
   }
 
+  toText() {
+    const lines = [this.headers.join("\t")];
+    for (const row of this.rows) {
+      lines.push(row.join("\t"));
+    }
+    return lines.join("\n");
+  }
+
   render() {
     const table = document.createElement("table");
 
