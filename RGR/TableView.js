@@ -64,8 +64,10 @@ export class TableViewClass {
 
   render() {
     const table = document.createElement("table");
-
     const headRow = document.createElement("tr");
+    const numTh = document.createElement("th");
+    numTh.textContent = "№";
+    headRow.appendChild(numTh);
     for (let i = 0; i < this.headers.length; i++) {
       const th = document.createElement("th");
       let arrow = "";
@@ -88,6 +90,9 @@ export class TableViewClass {
     const tbody = document.createElement("tbody");
     for (const row of this.rows) {
       const tr = document.createElement("tr");
+      const numTd = document.createElement("td");
+      numTd.textContent = this.originalRows.indexOf(row) + 1;
+      tr.appendChild(numTd);
       for (const value of row) {
         const td = document.createElement("td");
         td.textContent = value;
