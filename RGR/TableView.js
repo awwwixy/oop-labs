@@ -66,11 +66,18 @@ export class TableViewClass {
     const table = document.createElement("table");
 
     const headRow = document.createElement("tr");
-    for (const name of this.headers) {
+    for (let i = 0; i < this.headers.length; i++) {
       const th = document.createElement("th");
-      th.textContent = name;
+      th.textContent = this.headers[i];
+
+      th.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        this.sortBy(i);
+      });
+
       headRow.appendChild(th);
     }
+
     const thead = document.createElement("thead");
     thead.appendChild(headRow);
     table.appendChild(thead);
