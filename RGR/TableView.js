@@ -35,6 +35,7 @@ export class TableViewClass {
     }
 
     this.setData(headers, rows);
+    return true;
   }
 
   toText() {
