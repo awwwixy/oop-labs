@@ -23,6 +23,7 @@ fileInput.addEventListener("change", async () => {
   const text = await file.text();
   if (!tableView.loadFromText(text)) return;
   fileNameLabel.textContent = file.name;
+  document.title = "Таблиця — " + file.name;
   currentFileName = file.name;
   fileInput.value = "";
 });
@@ -54,6 +55,7 @@ btnSaveAs.addEventListener("click", () => {
 
   currentFileName = name;
   fileNameLabel.textContent = name;
+  document.title = "Таблиця — " + name;
   downloadFile(name);
 });
 
