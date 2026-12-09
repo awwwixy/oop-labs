@@ -105,3 +105,11 @@ td[contenteditable="true"] {
   background: #fff8d6;
   outline: 2px solid #4a90e2;
 }
+
+tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+tbody tr:hover {
+  background: #e3efff;
+}
