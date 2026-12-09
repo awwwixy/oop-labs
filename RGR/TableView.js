@@ -114,11 +114,23 @@ export class TableViewClass {
       const numTd = document.createElement("td");
       numTd.textContent = this.originalRows.indexOf(row) + 1;
       tr.appendChild(numTd);
-      for (const value of row) {
+      for (let j = 0; j < row.length; j++) {
         const td = document.createElement("td");
-        td.textContent = value;
+        td.textContent = row[j];
+
+        td.addEventListener("dblclick", () => {
+          td.contentEditable = "true";
+          td.focus();
+        });
+
+        td.addEventListener("blur", () => {
+          td.contentEditable = "false";
+          this.editCell(row, j, td.textContent);
+        });
+
         tr.appendChild(td);
       }
+
       tbody.appendChild(tr);
     }
     table.appendChild(tbody);
