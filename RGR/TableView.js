@@ -75,7 +75,7 @@ export class TableViewClass {
   }
 
   editCell(row, columnIndex, value) {
-    row[columnIndex] = value.replaceAll("\t", " ");
+    row[columnIndex] = value.replaceAll("\t", " ").replaceAll("\n", " ");
   }
 
   render() {
