@@ -7,6 +7,11 @@ const btnOpen = document.getElementById("btnOpen");
 const fileInput = document.getElementById("fileInput");
 const fileNameLabel = document.getElementById("fileName");
 
+const btnSave = document.getElementById("btnSave");
+const btnSaveAs = document.getElementById("btnSaveAs");
+
+let currentFileName = "";
+
 btnOpen.addEventListener("click", () => {
   fileInput.click();
 });
@@ -17,7 +22,39 @@ fileInput.addEventListener("change", async () => {
 
   const text = await file.text();
   tableView.loadFromText(text);
-  fileNameLabel.textContent = file.name;
+  fileNameLabel.textContent = file.name
+  
+  currentFileName = file.name;
 
   fileInput.value = "";
+});
+
+function downloadFile(name) {
+  const text = tableView.toText();
+  const blob = new Blob([text], { type: "text/plain" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+}
+
+btnSave.addEventListener("click", () => {
+  if (!currentFileName) {
+    alert("Спочатку відкрийте файл");
+    return;
+  }
+  downloadFile(currentFileName);
+});
+
+btnSaveAs.addEventListener("click", () => {
+  if (!currentFileName) {
+    alert("Спочатку відкрийте файл");
+    return;
+  }
+  const name = prompt("Введіть ім'я файлу:", currentFileName);
+  if (!name) return;
+
+  currentFileName = name;
+  fileNameLabel.textContent = name;
+  downloadFile(name);
 });
