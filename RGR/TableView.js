@@ -68,7 +68,10 @@ export class TableViewClass {
     const headRow = document.createElement("tr");
     for (let i = 0; i < this.headers.length; i++) {
       const th = document.createElement("th");
-      th.textContent = this.headers[i];
+      let arrow = "";
+      if (i === this.sortColumn && this.sortState === 1) arrow = " ▲";
+      if (i === this.sortColumn && this.sortState === 2) arrow = " ▼";
+      th.textContent = this.headers[i] + arrow;
 
       th.addEventListener("contextmenu", (event) => {
         event.preventDefault();
