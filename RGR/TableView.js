@@ -69,6 +69,10 @@ export class TableViewClass {
     this.render();
   }
 
+  editCell(row, columnIndex, value) {
+    row[columnIndex] = value.replaceAll("\t", " ");
+  }
+
   render() {
     const table = document.createElement("table");
     const headRow = document.createElement("tr");
