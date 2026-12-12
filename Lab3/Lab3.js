@@ -11,28 +11,19 @@ const IDM_ABOUT = "IDM_ABOUT";
 
 let editor;
 
-function setTitle(shapeName) {
-  const titleBar = document.getElementById("titleBar");
-  titleBar.textContent = "Lab3 — " + shapeName;
-}
-
 function onCommand(commandId) {
   switch (commandId) {
     case IDM_POINT:
       editor.startPointEditor();
-      setTitle("Крапка");
       break;
     case IDM_LINE:
       editor.startLineEditor();
-      setTitle("Лінія");
       break;
     case IDM_RECT:
       editor.startRectEditor();
-      setTitle("Прямокутник");
       break;
     case IDM_ELLIPSE:
       editor.startEllipseEditor();
-      setTitle("Еліпс");
       break;
     case IDM_NEW:
       editor.clear();
@@ -51,6 +42,11 @@ function main() {
   menuBar.addEventListener("click", (e) => {
     const commandId = e.target.dataset.command;
     onCommand(commandId);
+  });
+  
+   const objectsMenu = document.getElementById("objectsMenu");
+  objectsMenu.parentElement.addEventListener("mouseenter", () => {
+    editor.onInitMenuPopup(objectsMenu);
   });
 }
 
