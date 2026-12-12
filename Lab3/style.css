@@ -120,6 +120,17 @@ body {
     fill: #c0c0c0;
 }
 
+.tooltip {
+    display: none;
+    position: fixed;
+    background: #ffffe1;
+    border: 1px solid #555;
+    padding: 2px 6px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 20;
+}
+
 #canvas {
     display: block;
     background: #fff;

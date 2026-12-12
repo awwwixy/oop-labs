@@ -47,7 +47,7 @@ function main() {
     onCommand(commandId);
   });
 
-   const objectsMenu = document.getElementById("objectsMenu");
+  const objectsMenu = document.getElementById("objectsMenu");
   objectsMenu.parentElement.addEventListener("mouseenter", () => {
     editor.onInitMenuPopup(objectsMenu);
   });
