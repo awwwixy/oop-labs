@@ -3,6 +3,12 @@
 import { PointShape, LineShape, RectShape, EllipseShape } from "./shape.js";
 
 const MAX_SHAPES = 124; // N = Ж + 100 = 24 + 100
+const SHAPE_BY_COMMAND = {
+  IDM_POINT: PointShape,
+  IDM_LINE: LineShape,
+  IDM_RECT: RectShape,
+  IDM_ELLIPSE: EllipseShape,
+};
 
 export class ShapeObjectsEditor {
   #shapes;
@@ -51,7 +57,6 @@ export class ShapeObjectsEditor {
 
     const trace = this.#makeShape(e.offsetX, e.offsetY);
     trace.draw(this.#ctx);
-    
   }
 
   #onMouseUp(e) {
@@ -65,7 +70,7 @@ export class ShapeObjectsEditor {
   #onMouseLeave() {
     if (!this.#isDrawing) return;
     this.#isDrawing = false;
-    this.paint(); 
+    this.paint();
   }
 
   #makeShape(x2, y2) {
@@ -82,6 +87,14 @@ export class ShapeObjectsEditor {
     if (this.#count >= MAX_SHAPES) return;
     this.#shapes[this.#count] = shape;
     this.#count++;
+  }
+
+  onInitMenuPopup(menu) {
+    const items = menu.querySelectorAll(".dropdown-item");
+    for (const item of items) {
+      const shapeClass = SHAPE_BY_COMMAND[item.dataset.command];
+      item.classList.toggle("checked", shapeClass === this.#ShapeType);
+    }
   }
 
   clear() {
