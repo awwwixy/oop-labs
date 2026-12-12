@@ -70,6 +70,16 @@ body {
     background: #f8d7e3;
 }
 
+.dropdown-item::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+}
+
+.dropdown-item.checked::before {
+    content: "\2713";
+}
+
 #canvas {
     display: block;
     background: #fff;
