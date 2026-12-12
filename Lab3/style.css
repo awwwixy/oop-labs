@@ -80,6 +80,46 @@ body {
     content: "\2713";
 }
 
+.toolbar {
+    display: flex;
+    gap: 2px;
+    padding: 3px 4px;
+    background: #fff;
+    border-bottom: 1px solid #ccc;
+}
+
+.tool-btn {
+    width: 30px;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid transparent;
+    background: none;
+}
+
+.tool-btn:hover {
+    border-color: #ccc;
+    background: #f8d7e3;
+}
+
+.tool-btn.pressed {
+    border-color: #999;
+    background: #f3c4d4;
+}
+
+.tool-btn svg {
+    stroke: black;
+    stroke-width: 1.5;
+    fill: none;
+}
+
+.tool-btn circle {
+    fill: black;
+}
+
+.tool-btn ellipse {
+    fill: #c0c0c0;
+}
+
 #canvas {
     display: block;
     background: #fff;
