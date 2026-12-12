@@ -70,7 +70,7 @@ export class ShapeObjectsEditor {
 
   #makeShape(x2, y2) {
     const shape = new this.#ShapeType();
-    if (this.#ShapeType === RectShape) {
+    if (this.#ShapeType === EllipseShape) {
       shape.set(2 * this.#x1 - x2, 2 * this.#y1 - y2, x2, y2);
     } else {
       shape.set(this.#x1, this.#y1, x2, y2);
