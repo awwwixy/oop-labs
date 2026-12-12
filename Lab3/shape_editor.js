@@ -50,10 +50,8 @@ export class ShapeObjectsEditor {
     this.paint();
 
     const trace = this.#makeShape(e.offsetX, e.offsetY);
-
-    this.#ctx.setLineDash([5, 5]);
     trace.draw(this.#ctx);
-    this.#ctx.setLineDash([]);
+    
   }
 
   #onMouseUp(e) {
