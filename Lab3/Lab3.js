@@ -17,15 +17,19 @@ function onCommand(commandId) {
   switch (commandId) {
     case IDM_POINT:
       editor.startPointEditor();
+      toolbar.pressButton(IDM_POINT);
       break;
     case IDM_LINE:
       editor.startLineEditor();
+      toolbar.pressButton(IDM_LINE);
       break;
     case IDM_RECT:
       editor.startRectEditor();
+      toolbar.pressButton(IDM_RECT);
       break;
     case IDM_ELLIPSE:
       editor.startEllipseEditor();
+      toolbar.pressButton(IDM_ELLIPSE);
       break;
     case IDM_NEW:
       editor.clear();

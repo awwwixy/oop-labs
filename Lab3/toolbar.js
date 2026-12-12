@@ -55,4 +55,11 @@ export class Toolbar {
   #hideTooltip() {
     this.#tooltip.style.display = "none";
   }
+
+  pressButton(commandId) {
+    const buttons = this.#element.querySelectorAll(".tool-btn");
+    for (const button of buttons) {
+      button.classList.toggle("pressed", button.dataset.command === commandId);
+    }
+  }
 }
