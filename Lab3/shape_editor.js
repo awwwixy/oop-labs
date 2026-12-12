@@ -2,10 +2,10 @@
 
 import { PointShape, LineShape, RectShape, EllipseShape } from "./shape.js";
 
-const MAX_SHAPES = 123; // N = Ж + 100 = 23 + 100
+const MAX_SHAPES = 124; // N = Ж + 100 = 24 + 100
 
 export class ShapeObjectsEditor {
-  #shapes = new Array(MAX_SHAPES);
+  #shapes;
   #count = 0;
   #ShapeType = null;
   #ctx;
@@ -15,6 +15,7 @@ export class ShapeObjectsEditor {
 
   constructor(canvas) {
     this.#ctx = canvas.getContext("2d");
+    this.#shapes = new Array(MAX_SHAPES);
     canvas.addEventListener("mousedown", (e) => this.#onMouseDown(e));
     canvas.addEventListener("mouseup", (e) => this.#onMouseUp(e));
     canvas.addEventListener("mousemove", (e) => this.#onMouseMove(e));
