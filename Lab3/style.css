@@ -60,6 +60,7 @@ body {
 }
 
 .dropdown-item {
+    display: flex;
     border: none;
     background: none;
     padding: 6px 16px;

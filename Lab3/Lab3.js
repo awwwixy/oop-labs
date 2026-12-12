@@ -45,13 +45,14 @@ function onCommand(commandId) {
 function main() {
   editor = new ShapeObjectsEditor(document.getElementById("canvas"));
   toolbar = new Toolbar(document.getElementById("toolbar"), onCommand);
+  const objectsMenu = document.getElementById("objectsMenu");
   const menuBar = document.querySelector(".menu-bar");
   menuBar.addEventListener("click", (e) => {
     const commandId = e.target.dataset.command;
     onCommand(commandId);
+    editor.onInitMenuPopup(objectsMenu);
   });
 
-  const objectsMenu = document.getElementById("objectsMenu");
   objectsMenu.parentElement.addEventListener("mouseenter", () => {
     editor.onInitMenuPopup(objectsMenu);
   });
