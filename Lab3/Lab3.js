@@ -1,6 +1,7 @@
 // Lab3.js - Головний файл програми
 
 import { ShapeObjectsEditor } from "./shape_editor.js";
+import { Toolbar } from "./toolbar.js";
 
 const IDM_POINT = "IDM_POINT";
 const IDM_LINE = "IDM_LINE";
@@ -10,6 +11,7 @@ const IDM_NEW = "IDM_NEW";
 const IDM_ABOUT = "IDM_ABOUT";
 
 let editor;
+let toolbar;
 
 function onCommand(commandId) {
   switch (commandId) {
@@ -38,12 +40,13 @@ function onCommand(commandId) {
 
 function main() {
   editor = new ShapeObjectsEditor(document.getElementById("canvas"));
+  toolbar = new Toolbar(document.getElementById("toolbar"), onCommand);
   const menuBar = document.querySelector(".menu-bar");
   menuBar.addEventListener("click", (e) => {
     const commandId = e.target.dataset.command;
     onCommand(commandId);
   });
-  
+
    const objectsMenu = document.getElementById("objectsMenu");
   objectsMenu.parentElement.addEventListener("mouseenter", () => {
     editor.onInitMenuPopup(objectsMenu);
