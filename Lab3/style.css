@@ -136,39 +136,3 @@ body {
     background: #fff;
     cursor: crosshair;
 }
-
-.dlg {
-    padding: 0;
-    width: 320px;
-    border: 1px solid #555;
-    background: #f0f0f0;
-}
-
-.dlg::backdrop {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.dlg-title {
-    background: #fff;
-    padding: 6px 10px;
-    border-bottom: 1px solid #ccc;
-}
-
-.dlg select,
-.dlg input {
-    display: block;
-    width: calc(100% - 20px);
-    margin: 10px;
-    font: inherit;
-}
-
-.dlg-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 0 10px 10px;
-}
-
-.dlg-buttons button {
-    min-width: 80px;
-}
