@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab4</title>
+    <script type="module" src="Lab4.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="window">
+      <div class="title-bar" id="titleBar">Lab4</div>
+      <nav class="menu-bar">
+        <div class="menu-dropdown">
+          <button class="menu-item">Файл</button>
+          <div class="dropdown">
+            <button class="dropdown-item" data-command="IDM_NEW">Новий</button>
+          </div>
+        </div>
+        <div class="menu-dropdown">
+          <button class="menu-item">Об'єкти</button>
+          <div class="dropdown" id="objectsMenu">
+            <button class="dropdown-item" data-command="IDM_POINT">
+              Крапка
+            </button>
+            <button class="dropdown-item" data-command="IDM_LINE">Лінія</button>
+            <button class="dropdown-item" data-command="IDM_RECT">
+              Прямокутник
+            </button>
+            <button class="dropdown-item" data-command="IDM_ELLIPSE">
+              Еліпс
+            </button>
+          </div>
+        </div>
+        <div class="menu-dropdown">
+          <button class="menu-item">Довідка</button>
+          <div class="dropdown">
+            <button class="dropdown-item" data-command="IDM_ABOUT">
+              Про програму
+            </button>
+          </div>
+        </div>
+      </nav>
+      <div class="toolbar" id="toolbar">
+        <button class="tool-btn" data-command="IDM_POINT">
+          <svg width="24" height="24"><circle cx="12" cy="12" r="3" /></svg>
+        </button>
+        <button class="tool-btn" data-command="IDM_LINE">
+          <svg width="24" height="24"><line x1="4" y1="20" x2="20" y2="4" /></svg>
+        </button>
+        <button class="tool-btn" data-command="IDM_RECT">
+          <svg width="24" height="24"><rect x="4" y="6" width="16" height="12" /></svg>
+        </button>
+        <button class="tool-btn" data-command="IDM_ELLIPSE">
+          <svg width="24" height="24"><ellipse cx="12" cy="12" rx="9" ry="6" /></svg>
+        </button>
+      </div>
+      <canvas id="canvas" width="640" height="380"></canvas>
+    </div>
+  </body>
+</html>
