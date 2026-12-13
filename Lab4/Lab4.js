@@ -11,7 +11,7 @@ const IDM_ELLIPSE = "IDM_ELLIPSE";
 const IDM_NEW = "IDM_NEW";
 const IDM_ABOUT = "IDM_ABOUT";
 
-let editor;
+const editor = new MyEditor(document.getElementById("canvas"));
 let toolbar;
 let currentCommand = null;
 
@@ -57,7 +57,6 @@ function onCommand(commandId) {
 }
 
 function main() {
-  editor = new MyEditor(document.getElementById("canvas"));
   toolbar = new Toolbar(document.getElementById("toolbar"), onCommand);
   const objectsMenu = document.getElementById("objectsMenu");
   const menuBar = document.querySelector(".menu-bar");
