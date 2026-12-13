@@ -1,7 +1,5 @@
 // my_editor.js - головний клас редактора MyEditor
 
-import { PointShape, LineShape, RectShape, EllipseShape } from "./shape.js";
-
 const MAX_SHAPES = 123; // N = Ж + 100 = 23 + 100
 
 export class MyEditor {
@@ -56,11 +54,7 @@ export class MyEditor {
 
   #makeShape(x2, y2) {
     const shape = new this.#ShapeType();
-    if (this.#ShapeType === EllipseShape) {
-      shape.set(2 * this.#x1 - x2, 2 * this.#y1 - y2, x2, y2);
-    } else {
-      shape.set(this.#x1, this.#y1, x2, y2);
-    }
+    shape.set(this.#x1, this.#y1, x2, y2);
     return shape;
   }
 
