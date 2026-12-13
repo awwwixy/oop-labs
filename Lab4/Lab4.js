@@ -13,24 +13,37 @@ const IDM_ABOUT = "IDM_ABOUT";
 
 let editor;
 let toolbar;
+let currentCommand = null;
+
+function setCurrent(commandId) {
+  currentCommand = commandId;
+  toolbar.pressButton(commandId);
+}
+
+function onInitMenuPopup(menu) {
+  const items = menu.querySelectorAll(".dropdown-item");
+  for (const item of items) {
+    item.classList.toggle("checked", item.dataset.command === currentCommand);
+  }
+}
 
 function onCommand(commandId) {
   switch (commandId) {
     case IDM_POINT:
       editor.start(new PointShape());
-      toolbar.pressButton(IDM_POINT);
+      setCurrent(IDM_POINT);
       break;
     case IDM_LINE:
       editor.start(new LineShape());
-      toolbar.pressButton(IDM_LINE);
+      setCurrent(IDM_LINE);
       break;
     case IDM_RECT:
       editor.start(new RectShape());
-      toolbar.pressButton(IDM_RECT);
+      setCurrent(IDM_RECT);
       break;
     case IDM_ELLIPSE:
       editor.start(new EllipseShape());
-      toolbar.pressButton(IDM_ELLIPSE);
+      setCurrent(IDM_ELLIPSE);
       break;
     case IDM_NEW:
       editor.clear();
@@ -51,11 +64,11 @@ function main() {
   menuBar.addEventListener("click", (e) => {
     const commandId = e.target.dataset.command;
     onCommand(commandId);
-    editor.onInitMenuPopup(objectsMenu);
+    onInitMenuPopup(objectsMenu);
   });
 
   objectsMenu.parentElement.addEventListener("mouseenter", () => {
-    editor.onInitMenuPopup(objectsMenu);
+    onInitMenuPopup(objectsMenu);
   });
 }
 
