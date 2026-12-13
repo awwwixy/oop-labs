@@ -1,4 +1,4 @@
-// shape_editor.js - редактор фігур
+// my_editor.js - головний клас редактора MyEditor
 
 import { PointShape, LineShape, RectShape, EllipseShape } from "./shape.js";
 
@@ -10,7 +10,7 @@ const SHAPE_BY_COMMAND = {
   IDM_ELLIPSE: EllipseShape,
 };
 
-export class ShapeObjectsEditor {
+export class MyEditor {
   #shapes;
   #count = 0;
   #ShapeType = null;
@@ -28,20 +28,8 @@ export class ShapeObjectsEditor {
     canvas.addEventListener("mouseleave", () => this.#onMouseLeave());
   }
 
-  startPointEditor() {
-    this.#ShapeType = PointShape;
-  }
-
-  startLineEditor() {
-    this.#ShapeType = LineShape;
-  }
-
-  startRectEditor() {
-    this.#ShapeType = RectShape;
-  }
-
-  startEllipseEditor() {
-    this.#ShapeType = EllipseShape;
+  start(shape) {
+    this.#ShapeType = shape.constructor;
   }
 
   #onMouseDown(e) {

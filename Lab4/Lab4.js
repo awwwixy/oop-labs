@@ -1,6 +1,7 @@
 // Lab4.js - Головний файл програми
 
-import { ShapeObjectsEditor } from "./shape_editor.js";
+import { MyEditor } from "./my_editor.js";
+import { PointShape, LineShape, RectShape, EllipseShape } from "./shape.js";
 import { Toolbar } from "./toolbar.js";
 
 const IDM_POINT = "IDM_POINT";
@@ -16,19 +17,19 @@ let toolbar;
 function onCommand(commandId) {
   switch (commandId) {
     case IDM_POINT:
-      editor.startPointEditor();
+      editor.start(new PointShape());
       toolbar.pressButton(IDM_POINT);
       break;
     case IDM_LINE:
-      editor.startLineEditor();
+      editor.start(new LineShape());
       toolbar.pressButton(IDM_LINE);
       break;
     case IDM_RECT:
-      editor.startRectEditor();
+      editor.start(new RectShape());
       toolbar.pressButton(IDM_RECT);
       break;
     case IDM_ELLIPSE:
-      editor.startEllipseEditor();
+      editor.start(new EllipseShape());
       toolbar.pressButton(IDM_ELLIPSE);
       break;
     case IDM_NEW:
@@ -43,7 +44,7 @@ function onCommand(commandId) {
 }
 
 function main() {
-  editor = new ShapeObjectsEditor(document.getElementById("canvas"));
+  editor = new MyEditor(document.getElementById("canvas"));
   toolbar = new Toolbar(document.getElementById("toolbar"), onCommand);
   const objectsMenu = document.getElementById("objectsMenu");
   const menuBar = document.querySelector(".menu-bar");
