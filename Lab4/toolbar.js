@@ -41,6 +41,12 @@ export class Toolbar {
       case "IDM_ELLIPSE":
         text = "Еліпс";
         break;
+      case "IDM_LINEOO":
+        text = "Лінія з кружечками";
+        break;
+      case "IDM_CUBE":
+        text = "Куб";
+        break;
       default:
         text = "Щось невідоме";
     }
