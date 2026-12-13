@@ -5,7 +5,7 @@ import { PointShape, LineShape, RectShape, EllipseShape } from "./shape.js";
 const MAX_SHAPES = 123; // N = Ж + 100 = 23 + 100
 
 export class MyEditor {
-  #shapes;
+  #shapes = null;
   #count = 0;
   #ShapeType = null;
   #ctx;
@@ -15,7 +15,6 @@ export class MyEditor {
 
   constructor(canvas) {
     this.#ctx = canvas.getContext("2d");
-    this.#shapes = new Array(MAX_SHAPES);
     canvas.addEventListener("mousedown", (e) => this.#onMouseDown(e));
     canvas.addEventListener("mouseup", (e) => this.#onMouseUp(e));
     canvas.addEventListener("mousemove", (e) => this.#onMouseMove(e));
@@ -67,12 +66,16 @@ export class MyEditor {
 
   #addShape(shape) {
     if (this.#count >= MAX_SHAPES) return;
+    if (this.#shapes === null) {
+      this.#shapes = new Array(MAX_SHAPES);
+    }
     this.#shapes[this.#count] = shape;
     this.#count++;
   }
 
   clear() {
     this.#count = 0;
+    this.#shapes = null;
     this.paint();
   }
 
