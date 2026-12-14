@@ -39,4 +39,18 @@ export class MyTable {
   toggle() {
     this.#window.classList.toggle("open");
   }
+
+  update(shapes) {
+    this.#tbody.innerHTML = "";
+    for (const shape of shapes) {
+      const row = document.createElement("tr");
+      const values = [shape.name, shape.x1, shape.y1, shape.x2, shape.y2];
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      }
+      this.#tbody.append(row);
+    }
+  }
 }

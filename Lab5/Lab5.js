@@ -77,6 +77,7 @@ function onCommand(commandId) {
 function main() {
   toolbar = new Toolbar(document.getElementById("toolbar"), onCommand);
   table = new MyTable();
+  editor.subscribe((shapes) => table.update(shapes));
   const objectsMenu = document.getElementById("objectsMenu");
   const menuBar = document.querySelector(".menu-bar");
   menuBar.addEventListener("click", (e) => {
