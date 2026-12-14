@@ -11,6 +11,7 @@ export class MyEditor {
   #x1 = 0;
   #y1 = 0;
   #isDrawing = false;
+  #listeners = [];
 
   constructor(canvas) {
     if (!MyEditor.#creating) {
@@ -34,6 +35,25 @@ export class MyEditor {
 
   start(shape) {
     this.#ShapeType = shape.constructor;
+  }
+
+  subscribe(listener) {
+    this.#listeners.push(listener);
+  }
+
+  getShapes() {
+    const list = [];
+    for (let i = 0; i < this.#count; i++) {
+      list.push(this.#shapes[i]);
+    }
+    return list;
+  }
+
+  #notify() {
+    const list = this.getShapes();
+    for (const listener of this.#listeners) {
+      listener(list);
+    }
   }
 
   #onMouseDown(e) {
@@ -80,11 +100,13 @@ export class MyEditor {
     }
     this.#shapes[this.#count] = shape;
     this.#count++;
+    this.#notify();
   }
 
   clear() {
     this.#count = 0;
     this.#shapes = null;
+    this.#notify();
     this.paint();
   }
 
