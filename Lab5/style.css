@@ -169,3 +169,34 @@ body {
     background: none;
     cursor: pointer;
 }
+
+.table-body {
+    overflow-y: auto;
+}
+
+.table-window table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 13px;
+}
+
+.table-window th,
+.table-window td {
+    border: 1px solid #ccc;
+    padding: 3px 6px;
+    text-align: left;
+}
+
+.table-window th {
+    background: #f8d7e3;
+}
+
+.table-window tr.selected td {
+    background: #f3c4d4;
+}
+
+.table-buttons {
+    padding: 6px 10px;
+    text-align: right;
+}
