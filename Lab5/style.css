@@ -137,3 +137,35 @@ body {
     background: #fff;
     cursor: crosshair;
 }
+
+.table-window {
+    position: fixed;
+    top: 80px;
+    right: 40px;
+    width: 360px;
+    max-height: 420px;
+    display: none;
+    flex-direction: column;
+    background: #f0f0f0;
+    border: 1px solid #555;
+    z-index: 30;
+}
+
+.table-window.open {
+    display: flex;
+}
+
+.table-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 6px 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.table-title button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
