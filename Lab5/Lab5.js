@@ -5,6 +5,7 @@ import { PointShape, LineShape, RectShape, EllipseShape } from "./shape.js";
 import { LineOOShape } from "./lineoo_shape.js";
 import { CubeShape } from "./cube_shape.js";
 import { Toolbar } from "./toolbar.js";
+import { MyTable } from "./my_table.js";
 
 const IDM_POINT = "IDM_POINT";
 const IDM_LINE = "IDM_LINE";
@@ -14,10 +15,12 @@ const IDM_LINEOO = "IDM_LINEOO";
 const IDM_CUBE = "IDM_CUBE";
 const IDM_NEW = "IDM_NEW";
 const IDM_ABOUT = "IDM_ABOUT";
+const IDM_TABLE = "IDM_TABLE";
 
 const editor = MyEditor.getInstance(document.getElementById("canvas"));
 let toolbar;
 let currentCommand = null;
+let table;
 
 function setCurrent(commandId) {
   currentCommand = commandId;
@@ -60,6 +63,9 @@ function onCommand(commandId) {
     case IDM_NEW:
       editor.clear();
       break;
+    case IDM_TABLE:
+      table.toggle();
+      break;
     case IDM_ABOUT:
       alert("Lab5 — Редактор фігур\nСлив'юк В., ІМ-52, варіант 23");
       break;
@@ -70,6 +76,7 @@ function onCommand(commandId) {
 
 function main() {
   toolbar = new Toolbar(document.getElementById("toolbar"), onCommand);
+  table = new MyTable();
   const objectsMenu = document.getElementById("objectsMenu");
   const menuBar = document.querySelector(".menu-bar");
   menuBar.addEventListener("click", (e) => {
