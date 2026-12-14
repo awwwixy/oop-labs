@@ -15,7 +15,7 @@ const IDM_CUBE = "IDM_CUBE";
 const IDM_NEW = "IDM_NEW";
 const IDM_ABOUT = "IDM_ABOUT";
 
-const editor = new MyEditor(document.getElementById("canvas"));
+const editor = MyEditor.getInstance(document.getElementById("canvas"));
 let toolbar;
 let currentCommand = null;
 

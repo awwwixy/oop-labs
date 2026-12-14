@@ -3,6 +3,7 @@
 const MAX_SHAPES = 123; // N = Ж + 100 = 23 + 100
 
 export class MyEditor {
+  static #creating = false;
   #shapes = null;
   #count = 0;
   #ShapeType = null;
@@ -12,11 +13,23 @@ export class MyEditor {
   #isDrawing = false;
 
   constructor(canvas) {
+    if (!MyEditor.#creating) {
+      throw new Error("Використовуйте MyEditor.getInstance()");
+    }
     this.#ctx = canvas.getContext("2d");
     canvas.addEventListener("mousedown", (e) => this.#onMouseDown(e));
     canvas.addEventListener("mouseup", (e) => this.#onMouseUp(e));
     canvas.addEventListener("mousemove", (e) => this.#onMouseMove(e));
     canvas.addEventListener("mouseleave", () => this.#onMouseLeave());
+  }
+
+  static getInstance(canvas) {
+    if (!MyEditor.getInstance.instance) {
+      MyEditor.#creating = true;
+      MyEditor.getInstance.instance = new MyEditor(canvas);
+      MyEditor.#creating = false;
+    }
+    return MyEditor.getInstance.instance;
   }
 
   start(shape) {
