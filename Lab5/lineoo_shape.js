@@ -5,6 +5,9 @@ import { LineShape, EllipseShape } from "./shape.js";
 const R = 5;
 
 export class LineOOShape extends LineShape {
+  get name() {
+    return "Лінія з кружечками";
+  }
   draw(ctx) {
     const x1 = this.x1;
     const y1 = this.y1;

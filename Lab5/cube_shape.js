@@ -3,6 +3,9 @@
 import { RectShape, LineShape } from "./shape.js";
 
 export class CubeShape extends RectShape {
+  get name() {
+    return "Куб";
+  }
   draw(ctx) {
     const x1 = this.x1;
     const y1 = this.y1;

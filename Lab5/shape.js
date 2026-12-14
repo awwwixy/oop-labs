@@ -1,6 +1,9 @@
 // shape.js - класи геометричних фігур
 
 export class Shape {
+  get name() {
+    return "Фігура";
+  }
   set(x1, y1, x2, y2) {
     this.x1 = x1;
     this.y1 = y1;
@@ -14,6 +17,9 @@ export class Shape {
 }
 
 export class PointShape extends Shape {
+  get name() {
+    return "Крапка";
+  }
   draw(ctx) {
     ctx.fillStyle = "black";
     ctx.fillRect(this.x1 - 1, this.y1 - 1, 3, 3);
@@ -21,6 +27,9 @@ export class PointShape extends Shape {
 }
 
 export class LineShape extends Shape {
+  get name() {
+    return "Лінія";
+  }
   draw(ctx) {
     ctx.strokeStyle = "black";
     ctx.beginPath();
@@ -31,6 +40,9 @@ export class LineShape extends Shape {
 }
 
 export class RectShape extends Shape {
+  get name() {
+    return "Прямокутник";
+  }
   draw(ctx) {
     const x = Math.min(this.x1, this.x2);
     const y = Math.min(this.y1, this.y2);
@@ -42,6 +54,9 @@ export class RectShape extends Shape {
 }
 
 export class EllipseShape extends Shape {
+  get name() {
+    return "Еліпс";
+  }
   draw(ctx) {
     const cx = (this.x1 + this.x2) / 2;
     const cy = (this.y1 + this.y2) / 2;
