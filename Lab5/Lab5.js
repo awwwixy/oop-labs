@@ -100,7 +100,10 @@ function onCommand(commandId) {
 
 function main() {
   toolbar = new Toolbar(document.getElementById("toolbar"), onCommand);
-  table = new MyTable((index) => editor.select(index));
+  table = new MyTable(
+    (index) => editor.select(index),
+    (index) => editor.remove(index),
+  );
   editor.subscribe((shapes) => table.update(shapes));
   window.addEventListener("pagehide", () => table.close());
   const objectsMenu = document.getElementById("objectsMenu");

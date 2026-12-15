@@ -43,6 +43,18 @@ export class MyEditor {
     this.paint();
   }
 
+  remove(index) {
+    if (index < 0 || index >= this.#count) return;
+    for (let i = index; i < this.#count - 1; i++) {
+      this.#shapes[i] = this.#shapes[i + 1];
+    }
+    this.#count--;
+    this.#shapes[this.#count] = undefined;
+    this.#selected = -1;
+    this.#notify();
+    this.paint();
+  }
+
   subscribe(listener) {
     this.#listeners.push(listener);
   }
