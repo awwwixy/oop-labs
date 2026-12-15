@@ -5,9 +5,11 @@ export class MyTable {
   #tbody;
   #selected = -1;
   #onSelect;
+  #onDelete;
 
-  constructor(onSelect) {
+  constructor(onSelect, onDelete) {
     this.#onSelect = onSelect;
+    this.#onDelete = onDelete;
     this.#window = document.createElement("div");
     this.#window.className = "table-window";
     this.#window.innerHTML = `
@@ -22,6 +24,9 @@ export class MyTable {
           </thead>
           <tbody></tbody>
         </table>
+      </div>
+      <div class="table-buttons">
+        <button class="table-delete">Видалити</button>
       </div>`;
     document.body.append(this.#window);
 
@@ -29,6 +34,10 @@ export class MyTable {
     this.#window
       .querySelector(".table-close")
       .addEventListener("click", () => this.close());
+
+    this.#window
+      .querySelector(".table-delete")
+      .addEventListener("click", () => this.#deleteSelected());
   }
 
   open() {
@@ -68,6 +77,15 @@ export class MyTable {
     rows.forEach((row, i) => row.classList.toggle("selected", i === index));
     if (this.#onSelect) {
       this.#onSelect(index);
+    }
+  }
+
+  #deleteSelected() {
+    if (this.#selected < 0) return;
+    const index = this.#selected;
+    this.#selected = -1;
+    if (this.#onDelete) {
+      this.#onDelete(index);
     }
   }
 }
