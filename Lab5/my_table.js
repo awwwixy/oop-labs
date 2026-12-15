@@ -99,8 +99,12 @@ export class MyTable {
     const dy = e.clientY - rect.top;
 
     const move = (ev) => {
-      this.#window.style.left = ev.clientX - dx + "px";
-      this.#window.style.top = ev.clientY - dy + "px";
+      const maxLeft = window.innerWidth - rect.width;
+      const maxTop = window.innerHeight - rect.height;
+      const left = Math.min(Math.max(ev.clientX - dx, 0), maxLeft);
+      const top = Math.min(Math.max(ev.clientY - dy, 0), maxTop);
+      this.#window.style.left = left + "px";
+      this.#window.style.top = top + "px";
       this.#window.style.right = "auto";
     };
 
