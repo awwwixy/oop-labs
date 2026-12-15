@@ -16,6 +16,7 @@ const IDM_CUBE = "IDM_CUBE";
 const IDM_NEW = "IDM_NEW";
 const IDM_ABOUT = "IDM_ABOUT";
 const IDM_TABLE = "IDM_TABLE";
+const IDM_SAVE = "IDM_SAVE";
 
 const editor = MyEditor.getInstance(document.getElementById("canvas"));
 let toolbar;
@@ -32,6 +33,26 @@ function onInitMenuPopup(menu) {
   for (const item of items) {
     item.classList.toggle("checked", item.dataset.command === currentCommand);
   }
+}
+
+function saveFile() {
+  const lines = ["type,x1,y1,x2,y2"];
+  for (const shape of editor.getShapes()) {
+    const values = [
+      shape.constructor.name,
+      shape.x1,
+      shape.y1,
+      shape.x2,
+      shape.y2,
+    ];
+    lines.push(values.join(","));
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "shapes.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
 }
 
 function onCommand(commandId) {
@@ -62,6 +83,9 @@ function onCommand(commandId) {
       break;
     case IDM_NEW:
       editor.clear();
+      break;
+    case IDM_SAVE:
+      saveFile();
       break;
     case IDM_TABLE:
       table.toggle();
