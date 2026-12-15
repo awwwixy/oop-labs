@@ -162,6 +162,8 @@ body {
     background: #fff;
     padding: 6px 10px;
     border-bottom: 1px solid #ccc;
+    cursor: move;
+    user-select: none;
 }
 
 .table-title button {

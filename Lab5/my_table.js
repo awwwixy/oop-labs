@@ -38,6 +38,10 @@ export class MyTable {
     this.#window
       .querySelector(".table-delete")
       .addEventListener("click", () => this.#deleteSelected());
+
+    this.#window
+      .querySelector(".table-title")
+      .addEventListener("mousedown", (e) => this.#startDrag(e));
   }
 
   open() {
@@ -87,5 +91,25 @@ export class MyTable {
     if (this.#onDelete) {
       this.#onDelete(index);
     }
+  }
+
+  #startDrag(e) {
+    const rect = this.#window.getBoundingClientRect();
+    const dx = e.clientX - rect.left;
+    const dy = e.clientY - rect.top;
+
+    const move = (ev) => {
+      this.#window.style.left = ev.clientX - dx + "px";
+      this.#window.style.top = ev.clientY - dy + "px";
+      this.#window.style.right = "auto";
+    };
+
+    const stop = () => {
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseup", stop);
+    };
+
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", stop);
   }
 }
