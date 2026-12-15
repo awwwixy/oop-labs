@@ -55,6 +55,11 @@ export class MyEditor {
     this.paint();
   }
 
+  add(shape) {
+    this.#addShape(shape);
+    this.paint();
+  }
+
   subscribe(listener) {
     this.#listeners.push(listener);
   }
