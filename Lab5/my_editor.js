@@ -12,6 +12,7 @@ export class MyEditor {
   #y1 = 0;
   #isDrawing = false;
   #listeners = [];
+  #selected = -1;
 
   constructor(canvas) {
     if (!MyEditor.#creating) {
@@ -35,6 +36,11 @@ export class MyEditor {
 
   start(shape) {
     this.#ShapeType = shape.constructor;
+  }
+
+  select(index) {
+    this.#selected = index;
+    this.paint();
   }
 
   subscribe(listener) {
@@ -105,6 +111,7 @@ export class MyEditor {
 
   clear() {
     this.#count = 0;
+    this.#selected = -1;
     this.#shapes = null;
     this.#notify();
     this.paint();
@@ -115,5 +122,20 @@ export class MyEditor {
     for (let i = 0; i < this.#count; i++) {
       this.#shapes[i].draw(this.#ctx);
     }
+
+    if (this.#selected >= 0 && this.#selected < this.#count) {
+      this.#highlight(this.#shapes[this.#selected]);
+    }
+  }
+
+  #highlight(shape) {
+    const x = Math.min(shape.x1, shape.x2) - 4;
+    const y = Math.min(shape.y1, shape.y2) - 4;
+    const w = Math.abs(shape.x2 - shape.x1) + 8;
+    const h = Math.abs(shape.y2 - shape.y1) + 8;
+    this.#ctx.strokeStyle = "red";
+    this.#ctx.setLineDash([4, 3]);
+    this.#ctx.strokeRect(x, y, w, h);
+    this.#ctx.setLineDash([]);
   }
 }
