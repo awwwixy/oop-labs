@@ -17,6 +17,16 @@ const IDM_NEW = "IDM_NEW";
 const IDM_ABOUT = "IDM_ABOUT";
 const IDM_TABLE = "IDM_TABLE";
 const IDM_SAVE = "IDM_SAVE";
+const IDM_OPEN = "IDM_OPEN";
+
+const SHAPE_CLASSES = {
+  PointShape,
+  LineShape,
+  RectShape,
+  EllipseShape,
+  LineOOShape,
+  CubeShape,
+};
 
 const editor = MyEditor.getInstance(document.getElementById("canvas"));
 let toolbar;
@@ -55,6 +65,23 @@ function saveFile() {
   URL.revokeObjectURL(link.href);
 }
 
+function loadFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const lines = reader.result.trim().split("\n");
+    editor.clear();
+    for (const line of lines.slice(1)) {
+      const [type, x1, y1, x2, y2] = line.trim().split(",");
+      const ShapeClass = SHAPE_CLASSES[type];
+      if (!ShapeClass) continue;
+      const shape = new ShapeClass();
+      shape.set(Number(x1), Number(y1), Number(x2), Number(y2));
+      editor.add(shape);
+    }
+  };
+  reader.readAsText(file);
+}
+
 function onCommand(commandId) {
   switch (commandId) {
     case IDM_POINT:
@@ -84,6 +111,9 @@ function onCommand(commandId) {
     case IDM_NEW:
       editor.clear();
       break;
+    case IDM_OPEN:
+      document.getElementById("fileInput").click();
+      break;
     case IDM_SAVE:
       saveFile();
       break;
@@ -106,6 +136,13 @@ function main() {
   );
   editor.subscribe((shapes) => table.update(shapes));
   window.addEventListener("pagehide", () => table.close());
+  const fileInput = document.getElementById("fileInput");
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files[0]) {
+      loadFile(fileInput.files[0]);
+    }
+    fileInput.value = "";
+  });
   const objectsMenu = document.getElementById("objectsMenu");
   const menuBar = document.querySelector(".menu-bar");
   menuBar.addEventListener("click", (e) => {
