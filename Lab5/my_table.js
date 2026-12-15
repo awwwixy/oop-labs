@@ -3,8 +3,11 @@
 export class MyTable {
   #window;
   #tbody;
+  #selected = -1;
+  #onSelect;
 
-  constructor() {
+  constructor(onSelect) {
+    this.#onSelect = onSelect;
     this.#window = document.createElement("div");
     this.#window.className = "table-window";
     this.#window.innerHTML = `
@@ -42,7 +45,10 @@ export class MyTable {
 
   update(shapes) {
     this.#tbody.innerHTML = "";
-    for (const shape of shapes) {
+    if (this.#selected >= shapes.length) {
+      this.#selected = -1;
+    }
+    shapes.forEach((shape, index) => {
       const row = document.createElement("tr");
       const values = [shape.name, shape.x1, shape.y1, shape.x2, shape.y2];
       for (const value of values) {
@@ -50,7 +56,18 @@ export class MyTable {
         cell.textContent = value;
         row.append(cell);
       }
+      row.classList.toggle("selected", index === this.#selected);
+      row.addEventListener("click", () => this.#select(index));
       this.#tbody.append(row);
+    });
+  }
+
+  #select(index) {
+    this.#selected = index;
+    const rows = this.#tbody.querySelectorAll("tr");
+    rows.forEach((row, i) => row.classList.toggle("selected", i === index));
+    if (this.#onSelect) {
+      this.#onSelect(index);
     }
   }
 }
