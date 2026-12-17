@@ -8,7 +8,8 @@ function showStatus(text) {
 }
 
 function onRun(params) {
-  showStatus(`n = ${params.n}, Min = ${params.min}, Max = ${params.max}`);
+  showStatus("Запуск...");
+  window.api.run(params);
 }
 
 form.addEventListener("submit", (e) => {
@@ -41,3 +42,5 @@ document.querySelector(".menu-bar").addEventListener("click", (e) => {
       break;
   }
 });
+
+window.api.onStatus(showStatus);
