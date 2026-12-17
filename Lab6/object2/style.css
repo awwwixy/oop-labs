@@ -1,0 +1,26 @@
+body {
+  margin: 12px;
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  background: #fbe4ec;
+}
+
+h2 {
+  margin: 0 0 6px;
+}
+
+#info {
+  margin-bottom: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 4px;
+}
+
+.cell {
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 4px 6px;
+}

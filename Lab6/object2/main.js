@@ -11,12 +11,28 @@ function createWindow() {
   win = new BrowserWindow({
     width: 600,
     height: 400,
+    webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
+    },
   });
   return win.loadFile(path.join(__dirname, "index.html"));
 }
 
+function createVector(n, min, max) {
+  const values = [];
+  for (let i = 0; i < n; i++) {
+    values.push(min + Math.random() * (max - min));
+  }
+  return values;
+}
+
 function handleMessage(message) {
-  return { ok: true, cmd: message.cmd };
+  if (message.cmd === "generate") {
+    const values = createVector(message.n, message.min, message.max);
+    win.webContents.send("show", values);
+    return { ok: true };
+  }
+  return { ok: false };
 }
 
 function startServer() {
