@@ -1,5 +1,5 @@
 // main.js - програма Object2
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, clipboard } = require("electron");
 const path = require("path");
 const net = require("net");
 
@@ -30,6 +30,7 @@ function handleMessage(message) {
   if (message.cmd === "generate") {
     const values = createVector(message.n, message.min, message.max);
     win.webContents.send("show", values);
+    clipboard.writeText(values.join("\n"));
     return { ok: true };
   }
   return { ok: false };
