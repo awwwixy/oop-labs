@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  background: #fbe4ec;
+}
+
+.menu-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+}
+
+.menu-item {
+  border: none;
+  background: none;
+  padding: 4px 10px;
+}
+
+.menu-item:hover {
+  background: #f8d7e3;
+}
+
+.menu-dropdown {
+  position: relative;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  flex-direction: column;
+  min-width: 150px;
+  background: #fff;
+  border: 1px solid #999;
+  z-index: 10;
+}
+
+.menu-dropdown:hover .dropdown {
+  display: flex;
+}
+
+.dropdown-item {
+  border: none;
+  background: none;
+  padding: 6px 16px;
+  text-align: left;
+}
+
+.dropdown-item:hover {
+  background: #f8d7e3;
+}
+
+.status {
+  padding: 16px;
+  white-space: pre-line;
+}
