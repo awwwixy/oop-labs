@@ -56,3 +56,30 @@ body {
   padding: 16px;
   white-space: pre-line;
 }
+
+dialog {
+  border: 1px solid #999;
+  padding: 16px 20px;
+}
+
+dialog h3 {
+  margin: 0 0 12px;
+}
+
+dialog label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+dialog input {
+  width: 100px;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}

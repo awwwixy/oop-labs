@@ -22,5 +22,17 @@
       </div>
     </nav>
     <main class="status" id="status">Оберіть Файл → Виконати...</main>
+    <dialog id="paramsDialog">
+      <form id="paramsForm">
+        <h3>Параметри вектора</h3>
+        <label>n <input type="number" id="inputN" min="1" max="200" step="1" value="20" required /></label>
+        <label>Min <input type="number" id="inputMin" step="any" value="0" required /></label>
+        <label>Max <input type="number" id="inputMax" step="any" value="100" required /></label>
+        <div class="dialog-buttons">
+          <button type="submit">Так</button>
+          <button type="button" id="cancelButton">Скасувати</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
