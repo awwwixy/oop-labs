@@ -43,7 +43,6 @@ function handleMessage(message) {
     setTimeout(() => app.quit(), 100);
     return { ok: true };
   }
-
   return { ok: false };
 }
 

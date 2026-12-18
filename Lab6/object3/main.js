@@ -1,7 +1,6 @@
 // main.js - програма Object3
 const { app, BrowserWindow, clipboard, screen } = require("electron");
 const path = require("path");
-
 const net = require("net");
 
 const PORT = 50003;
@@ -41,7 +40,6 @@ async function handleMessage(message) {
     setTimeout(() => app.quit(), 100);
     return { ok: true };
   }
-
   return { ok: false };
 }
 
