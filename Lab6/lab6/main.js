@@ -61,21 +61,29 @@ async function sendToProgram(program, message) {
 }
 
 ipcMain.on("run", async (e, params) => {
+  const lines = [];
+  const status = (text) => {
+    lines.push(text);
+    win.webContents.send("status", lines.join("\n"));
+  };
   try {
-    win.webContents.send("status", "Object2: створення вектора...");
+    status("Object2: створення вектора...");
     await sendToProgram(OBJECT2, {
       cmd: "generate",
       n: params.n,
       min: params.min,
       max: params.max,
     });
-    win.webContents.send(
-      "status",
-      "Object2: вектор створено і записано в буфер",
-    );
+    status("Object2: вектор записано в буфер обміну");
+    status("Object3: побудова графіка...");
+    const reply = await sendToProgram(OBJECT3, { cmd: "draw" });
+    status(`Object3: графік побудовано, n = ${reply.n}`);
+    status("Готово. Можна виконати ще раз.");
   } catch (err) {
-    win.webContents.send("status", err.message);
+    status(err.message);
   }
+  app.focus({ steal: true });
+  win.focus();
 });
 
 app.whenReady().then(createWindow);
