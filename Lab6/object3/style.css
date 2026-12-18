@@ -1,0 +1,18 @@
+body {
+  margin: 12px;
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  background: #fbe4ec;
+}
+
+#info {
+  margin-bottom: 8px;
+}
+
+#graph {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 60px);
+  background: #fff;
+  border: 1px solid #ccc;
+}
