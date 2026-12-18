@@ -1,5 +1,5 @@
 // main.js - програма Object2
-const { app, BrowserWindow, clipboard } = require("electron");
+const { app, BrowserWindow, clipboard, screen } = require("electron");
 const path = require("path");
 const net = require("net");
 
@@ -8,13 +8,19 @@ const PORT = 50002;
 let win;
 
 function createWindow() {
+  const area = screen.getPrimaryDisplay().workArea;
+  const half = Math.floor(area.width / 2);
   win = new BrowserWindow({
-    width: 600,
-    height: 400,
+    x: area.x,
+    y: area.y + 320,
+    width: half,
+    height: area.height - 320,
+    show: false,
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
     },
   });
+  win.once("ready-to-show", () => win.showInactive());
   return win.loadFile(path.join(__dirname, "index.html"));
 }
 

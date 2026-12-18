@@ -1,5 +1,5 @@
 // main.js - головна програма Lab6
-const { app, BrowserWindow, ipcMain } = require("electron");
+const { app, BrowserWindow, ipcMain, screen } = require("electron");
 const path = require("path");
 const net = require("net");
 const { spawn } = require("child_process");
@@ -10,7 +10,10 @@ const OBJECT3 = { port: 50003, folder: "object3" };
 let win;
 
 function createWindow() {
+  const area = screen.getPrimaryDisplay().workArea;
   win = new BrowserWindow({
+    x: area.x,
+    y: area.y,
     width: 420,
     height: 300,
     webPreferences: {
