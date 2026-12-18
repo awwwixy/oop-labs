@@ -37,6 +37,11 @@ async function handleMessage(message) {
     win.webContents.send("draw", values);
     return { ok: true, n: values.length };
   }
+  if (message.cmd === "exit") {
+    setTimeout(() => app.quit(), 100);
+    return { ok: true };
+  }
+
   return { ok: false };
 }
 

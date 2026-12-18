@@ -8,6 +8,7 @@ const OBJECT2 = { port: 50002, folder: "object2" };
 const OBJECT3 = { port: 50003, folder: "object3" };
 
 let win;
+let quitting = false;
 
 function createWindow() {
   const area = screen.getPrimaryDisplay().workArea;
@@ -92,3 +93,13 @@ ipcMain.on("run", async (e, params) => {
 app.whenReady().then(createWindow);
 
 app.on("window-all-closed", () => app.quit());
+
+app.on("before-quit", (e) => {
+  if (quitting) return;
+  e.preventDefault();
+  quitting = true;
+  Promise.allSettled([
+    sendMessage(OBJECT2.port, { cmd: "exit" }),
+    sendMessage(OBJECT3.port, { cmd: "exit" }),
+  ]).then(() => app.quit());
+});

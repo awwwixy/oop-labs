@@ -39,6 +39,11 @@ function handleMessage(message) {
     clipboard.writeText(values.join("\n"));
     return { ok: true };
   }
+  if (message.cmd === "exit") {
+    setTimeout(() => app.quit(), 100);
+    return { ok: true };
+  }
+
   return { ok: false };
 }
 
