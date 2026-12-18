@@ -86,6 +86,7 @@ ipcMain.on("run", async (e, params) => {
   } catch (err) {
     status(err.message);
   }
+  await wait(500);
   app.focus({ steal: true });
   win.focus();
 });
